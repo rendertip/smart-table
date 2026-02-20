@@ -19,9 +19,19 @@ export function initFiltering(elements, indexes) {
 
     return (data, state, action) => {
         // @todo: #4.2 — обработать очистку поля
+        const preparedState = { ...state};
 
+        if(state.totalFrom || state.totalTo) {
+          preparedState.total = [
+            state.totalFrom ? Number(state.totalFrom) : undefined,
+            state.totalTo ? Number(state.totalTo) : undefined
+          ];
+        }
+
+        delete preparedState.totalFrom;
+        delete preparedState.totalTo;
 
         // @todo: #4.5 — отфильтровать данные используя компаратор
-        return data.filter(row => compare(row, state));
+        return data.filter(row => compare(row, preparedState));
     }
 }
